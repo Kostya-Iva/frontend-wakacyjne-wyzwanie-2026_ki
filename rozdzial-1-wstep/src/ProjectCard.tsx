@@ -24,11 +24,11 @@ export const ProjectCard = ({title, description, technologies}: ProjectCardProps
     };
 
     return (
-        <div style={{ border: '1px solid #e5e7eb', borderRadius: '12px', padding: '24px', margin: '16px 0'}}>
+        <div style={{ border: '1px solid #E6E6E6', borderRadius: '12px', padding: '24px', margin: '16px 0'}}>
             <h3 style ={{ fontSize: '1.5rem', fontWeight: 'bold'}}>{title}</h3>
             <p style = {{ color: '#1FCF2C', marginTop: '8px' }}>{description}</p>
 
-            <h4> technologia: </h4>
+            <h4> technologie: </h4>
             <ul>
                 {technologies.map((tech) => ( 
                     <li key={tech.id}> 

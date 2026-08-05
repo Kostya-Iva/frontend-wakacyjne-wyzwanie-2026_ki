@@ -3,7 +3,7 @@ import './App.css'
 import { ProjectCard } from './ProjectCard'
 
 function App() {
-  const mockTechnologies = [
+  const Technologies_ = [
     { id: '1', name: 'React' },
     { id: '2', name: 'TypeScript' },
   ];
@@ -20,7 +20,7 @@ function App() {
             <ProjectCard 
             title="Zadanie 1"
             description="Zadanie wakacyjnego wyzwania frontendowego."
-            technologies={mockTechnologies}
+            technologies={Technologies_}
             />
         </section>
       </main>
