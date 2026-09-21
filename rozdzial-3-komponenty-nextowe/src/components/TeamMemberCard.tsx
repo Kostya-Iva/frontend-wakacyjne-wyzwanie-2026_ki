@@ -1,3 +1,13 @@
+import Image from "next/image";
+import { Comic_Neue } from "next/font/google";
+import Link from "next/link";
+
+
+const comic_neue = Comic_Neue({
+  subsets: ["latin"],
+  weight: "400"
+});
+
 interface TeamMemberCardProps {
   name: string;
   role: string;
@@ -13,22 +23,24 @@ export default function TeamMemberCard({
 }: TeamMemberCardProps) {
   return (
     <div className="flex w-full max-w-md flex-col overflow-hidden rounded-2xl bg-white shadow-lg sm:max-w-xl sm:flex-row">
-      <div className="flex h-44 items-center justify-center bg-red-400 sm:h-auto sm:w-48">
-        <div className="flex h-24 w-24 m-5 items-center justify-center rounded-full bg-black/20 text-3xl font-bold text-white">
-          {
-            name
-              .split(" ")
-              .map((w) => w[0])
-              .join("")
-              .slice(0, 2)
-              .toUpperCase()
-          }
-        </div>
+      <div className="flex h-44 items-center justify-center bg-green-600 sm:h-auto sm:w-48">
+        
+        <Image
+          src = "/avatar.png"
+          width = {500}
+          height = {500}
+          alt = "Profile picture"
+        />
+      
       </div>
       <div className="flex flex-col gap-4 p-6">
         <div>
           <h2 className="text-xl font-bold text-gray-900">{name}</h2>
-          <p className="mt-1 text-sm font-medium text-red-700 font-mono">{role}</p>
+
+          <p className={`mt-1 text-sm font-medium text-green-700 ${comic_neue.className}`}>
+            {role}
+          </p>
+
         </div>
         <p className="text-sm leading-6 text-gray-600">{bio}</p>
         <div>
@@ -46,6 +58,16 @@ export default function TeamMemberCard({
             ))}
           </ul>
         </div>
+
+        <Link 
+        href="https://solvro.pwr.edu.pl" 
+        target="_blank" 
+        rel="noopener noreferrer"
+        className="mt-2 inline-block rounded-xl bg-green-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+        >
+          Dowiedz się więcej
+        </Link>
+
       </div>
     </div>
   );
